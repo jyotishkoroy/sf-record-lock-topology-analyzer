@@ -1,0 +1,36 @@
+:host { display:block; }
+.metric {
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 1rem;
+  padding: 0.9rem 1rem;
+  background: white;
+}
+.metric-label {
+  font-size: 0.75rem;
+  color: #54698d;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.metric-value {
+  font-size: 1.8rem;
+  line-height: 1.1;
+  margin-top: 0.25rem;
+  font-weight: 600;
+}
+.pill {
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius:999px;
+  padding: 0.35rem 0.65rem;
+  background:white;
+}
+.pill-key { font-size:0.85rem; font-weight:600; }
+.pill-val {
+  font-size:0.85rem;
+  color:#16325c;
+  background: rgba(1,118,211,0.08);
+  padding: 0.1rem 0.5rem;
+  border-radius:999px;
+}

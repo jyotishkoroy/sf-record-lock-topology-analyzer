@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+  <description>Analyze async record lock contention topology and mitigation strategies.</description>
+  <label>Lock Topology Analyzer</label>
+  <navType>Standard</navType>
+  <tabs>Lock_Topology_Analyzer</tabs>
+  <uiType>Lightning</uiType>
+</CustomApplication>

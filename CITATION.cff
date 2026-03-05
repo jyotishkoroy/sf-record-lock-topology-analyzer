@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use Record Lock Topology Analyzer in your work, please cite it."
+title: "Record Lock Topology Analyzer (Salesforce)"
+type: software
+authors:
+  - family-names: "Roy"
+    given-names: "Jyotishko"
+    orcid: "https://orcid.org/0009-0000-2837-4731"
+license: Apache-2.0
+repository-code: "https://github.com/<you>/sf-record-lock-topology-analyzer"
+keywords:
+  - "Salesforce"
+  - "record locking"
+  - "deadlock"
+  - "contention"
+  - "AsyncApexJob"
+  - "observability"

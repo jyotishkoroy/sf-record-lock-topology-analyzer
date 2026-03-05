@@ -1,0 +1,95 @@
+<template>
+  <lightning-card class="lta-card" title="Record Lock Topology Analyzer" icon-name="utility:strategy">
+    <div class="slds-p-horizontal_medium slds-p-vertical_small">
+      <div class="slds-text-body_small slds-text-color_weak">
+        Predict and reduce lock storms by analyzing async lock failures and their contention topology.
+      </div>
+      <div class="lta-credit slds-m-top_x-small">
+        Created by
+        <a href="https://orcid.org/0009-0000-2837-4731" target="_blank" rel="noopener">Jyotishko Roy</a>
+      </div>
+    </div>
+
+    <lightning-tabset variant="scoped" class="slds-p-horizontal_medium slds-p-bottom_medium">
+      <lightning-tab label="Async Scan" value="scan">
+        <div class="slds-grid slds-wrap slds-gutters lta-controls">
+          <div class="slds-col slds-size_1-of-1 slds-large-size_3-of-12">
+            <lightning-input type="number" label="Lookback (days)" value={lookbackDays} min="1" max="90" onchange={handleLookbackChange}></lightning-input>
+          </div>
+
+          <div class="slds-col slds-size_1-of-1 slds-large-size_3-of-12">
+            <lightning-input type="number" label="Max jobs to scan" value={maxJobs} min="50" max="2000" onchange={handleMaxJobsChange}></lightning-input>
+          </div>
+
+          <div class="slds-col slds-size_1-of-1 slds-large-size_6-of-12 lta-btncol">
+            <lightning-button label="Analyze" variant="brand" onclick={runAnalysis} disabled={busy}></lightning-button>
+            <lightning-button class="slds-m-left_small" label="Reset" variant="neutral" onclick={reset} disabled={busy}></lightning-button>
+          </div>
+        </div>
+
+        <template if:true={error}>
+          <c-lta-inline-alert variant="error" title="Error" message={error}></c-lta-inline-alert>
+        </template>
+
+        <template if:true={busy}>
+          <div class="slds-p-vertical_medium">
+            <lightning-spinner alternative-text="Analyzing..." size="small"></lightning-spinner>
+          </div>
+        </template>
+
+        <template if:true={analysis}>
+          <div class="slds-m-top_medium">
+            <c-lta-summary summary={analysis.summary} start-time={analysis.startTime} end-time={analysis.endTime}></c-lta-summary>
+          </div>
+
+          <div class="slds-m-top_medium">
+            <c-lta-topology-graph topology={analysis.topology}></c-lta-topology-graph>
+          </div>
+
+          <div class="slds-m-top_medium">
+            <c-lta-incidents-table incidents={analysis.incidents}></c-lta-incidents-table>
+          </div>
+        </template>
+      </lightning-tab>
+
+      <lightning-tab label="Manual Analysis" value="manual">
+        <div class="slds-text-body_small slds-text-color_weak slds-m-bottom_small">
+          Paste lock error lines (from logs) or paste record IDs directly.
+        </div>
+
+        <lightning-textarea label="Pasted text" value={manualText} onchange={handleManualText}
+          placeholder="Example: UNABLE_TO_LOCK_ROW ... 001xx000003DGbXAAW" class="lta-textarea"></lightning-textarea>
+
+        <div class="slds-m-top_small">
+          <lightning-button label="Analyze pasted text" variant="brand" onclick={runManual} disabled={busy}></lightning-button>
+          <lightning-button class="slds-m-left_small" label="Clear" variant="neutral" onclick={clearManual} disabled={busy}></lightning-button>
+        </div>
+
+        <template if:true={manualError}>
+          <div class="slds-m-top_small">
+            <c-lta-inline-alert variant="error" title="Error" message={manualError}></c-lta-inline-alert>
+          </div>
+        </template>
+
+        <template if:true={manual}>
+          <div class="slds-m-top_medium">
+            <c-lta-manual-results manual={manual}></c-lta-manual-results>
+          </div>
+        </template>
+      </lightning-tab>
+
+      <lightning-tab label="About" value="about">
+        <div class="slds-text-body_regular">
+          <p>
+            Record locks are often hard to debug because symptoms appear far away from the cause.
+            This tool provides an admin-friendly view of async lock failures and the job/record topology around them.
+          </p>
+
+          <div class="slds-m-top_medium slds-text-body_small slds-text-color_weak">
+            Licensed under Apache-2.0. UI and docs credit: Jyotishko Roy (ORCID linked).
+          </div>
+        </div>
+      </lightning-tab>
+    </lightning-tabset>
+  </lightning-card>
+</template>

@@ -1,0 +1,9 @@
+{
+  "orgName": "Record Lock Topology Analyzer",
+  "edition": "Developer",
+  "settings": {
+    "lightningExperienceSettings": {
+      "enableS1DesktopEnabled": true
+    }
+  }
+}

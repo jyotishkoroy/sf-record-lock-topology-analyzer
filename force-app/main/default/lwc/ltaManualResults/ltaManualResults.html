@@ -1,0 +1,42 @@
+<template>
+  <lightning-card title="Manual Analysis Results" icon-name="utility:paste">
+    <div class="slds-p-horizontal_medium slds-p-vertical_small">
+      <template if:true={hasIds}>
+        <div class="slds-text-body_small slds-text-color_weak">
+          Extracted {manual.extractedIds.length} unique IDs.
+        </div>
+
+        <div class="slds-m-top_small">
+          <h3 class="slds-text-heading_small">Object counts</h3>
+          <div class="slds-grid slds-wrap slds-gutters slds-m-top_x-small">
+            <template for:each={pairs} for:item="p">
+              <div class="slds-col slds-size_1-of-1 slds-large-size_4-of-12" key={p.key}>
+                <div class="pill">
+                  <span class="pill-key">{p.key}</span>
+                  <span class="pill-val">{p.value}</span>
+                </div>
+              </div>
+            </template>
+          </div>
+        </div>
+      </template>
+
+      <template if:false={hasIds}>
+        <div class="slds-text-body_regular">
+          No IDs were extracted. Paste record IDs (15/18 char) or error lines containing IDs.
+        </div>
+      </template>
+
+      <template if:true={hasRecs}>
+        <div class="slds-m-top_medium">
+          <h3 class="slds-text-heading_small">Recommendations</h3>
+          <ul class="slds-list_dotted slds-m-top_x-small">
+            <template for:each={manual.recommendations} for:item="r">
+              <li key={r}>{r}</li>
+            </template>
+          </ul>
+        </div>
+      </template>
+    </div>
+  </lightning-card>
+</template>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+  <description>Allows access to Record Lock Topology Analyzer endpoints and UI.</description>
+  <isLicensed>false</isLicensed>
+  <label>LTA View</label>
+  <name>LTA_View</name>
+  <protected>false</protected>
+</CustomPermission>

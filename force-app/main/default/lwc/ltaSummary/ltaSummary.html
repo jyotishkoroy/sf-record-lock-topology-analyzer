@@ -1,0 +1,57 @@
+<template>
+  <lightning-card title="Signal Summary" icon-name="utility:overview">
+    <div class="slds-p-horizontal_medium slds-p-vertical_small">
+      <div class="slds-text-body_small slds-text-color_weak">
+        Window: <strong>{windowText}</strong>
+      </div>
+
+      <div class="slds-grid slds-wrap slds-gutters slds-m-top_small">
+        <div class="slds-col slds-size_1-of-1 slds-large-size_4-of-12">
+          <div class="metric">
+            <div class="metric-label">Incidents</div>
+            <div class="metric-value">{summary.totalIncidents}</div>
+          </div>
+        </div>
+        <div class="slds-col slds-size_1-of-1 slds-large-size_4-of-12">
+          <div class="metric">
+            <div class="metric-label">Unique jobs</div>
+            <div class="metric-value">{summary.uniqueJobs}</div>
+          </div>
+        </div>
+        <div class="slds-col slds-size_1-of-1 slds-large-size_4-of-12">
+          <div class="metric">
+            <div class="metric-label">Unique records</div>
+            <div class="metric-value">{summary.uniqueRecords}</div>
+          </div>
+        </div>
+      </div>
+
+      <template if:true={hasRecommendations}>
+        <div class="slds-m-top_medium">
+          <h3 class="slds-text-heading_small">Recommendations</h3>
+          <ul class="slds-list_dotted slds-m-top_x-small">
+            <template for:each={summary.recommendations} for:item="r">
+              <li key={r}>{r}</li>
+            </template>
+          </ul>
+        </div>
+      </template>
+
+      <template if:true={hasHotspots}>
+        <div class="slds-m-top_medium">
+          <h3 class="slds-text-heading_small">Object hotspot counts</h3>
+          <div class="slds-grid slds-wrap slds-gutters slds-m-top_x-small">
+            <template for:each={hotspotPairs} for:item="pair">
+              <div class="slds-col slds-size_1-of-1 slds-large-size_4-of-12" key={pair.key}>
+                <div class="pill">
+                  <span class="pill-key">{pair.key}</span>
+                  <span class="pill-val">{pair.value}</span>
+                </div>
+              </div>
+            </template>
+          </div>
+        </div>
+      </template>
+    </div>
+  </lightning-card>
+</template>

@@ -1,0 +1,42 @@
+<template>
+  <lightning-card title="Contention Topology" icon-name="utility:share">
+    <div class="slds-p-horizontal_medium slds-p-vertical_small">
+      <div class="slds-text-body_small slds-text-color_weak">
+        Lightweight visualization: Job nodes (left) → Record nodes (right), plus async lineage edges (job → job).
+      </div>
+
+      <template if:true={hasTopo}>
+        <div class="slds-m-top_small graphWrap">
+          <svg class="graph" viewBox={viewBox} preserveAspectRatio="xMinYMin meet" role="img" aria-label="Contention topology graph">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z"></path>
+              </marker>
+            </defs>
+
+            <template for:each={lines} for:item="l">
+              <line key={l.key} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} class={l.className} marker-end={l.marker}></line>
+            </template>
+
+            <template for:each={nodes} for:item="n">
+              <g key={n.id} transform={n.transform}>
+                <rect class={n.rectClass} width={n.w} height={n.h} rx="12" ry="12"></rect>
+                <text class="nodeText" x="12" y="22">{n.label}</text>
+              </g>
+            </template>
+          </svg>
+        </div>
+
+        <div class="slds-m-top_small slds-text-body_small slds-text-color_weak">
+          Nodes: {topology.stats.nodes} • Edges: {topology.stats.edges} • Lock edges: {topology.stats.lockEdges} • Lineage edges: {topology.stats.spawnEdges}
+        </div>
+      </template>
+
+      <template if:false={hasTopo}>
+        <div class="slds-m-top_small slds-text-body_regular">
+          No topology data available yet. Run an analysis first.
+        </div>
+      </template>
+    </div>
+  </lightning-card>
+</template>

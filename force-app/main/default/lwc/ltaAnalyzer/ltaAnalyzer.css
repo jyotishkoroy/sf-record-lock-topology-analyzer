@@ -1,0 +1,16 @@
+.lta-card {
+  --slds-c-card-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.lta-controls { align-items: flex-end; }
+
+.lta-btncol {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding-top: 1.5rem;
+}
+
+.lta-textarea textarea { min-height: 10rem; }
+
+.lta-credit { font-size: 0.75rem; letter-spacing: 0.01em; }

@@ -1,0 +1,12 @@
+{
+  "name": "sf-record-lock-topology-analyzer",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Salesforce admin app to analyze record lock contention topology from AsyncApexJob failures.",
+  "license": "Apache-2.0",
+  "author": "Jyotishko Roy (https://orcid.org/0009-0000-2837-4731)",
+  "scripts": {
+    "test:apex": "sf apex run test --test-level RunLocalTests --result-format human",
+    "deploy": "sf project deploy start --source-dir force-app"
+  }
+}
